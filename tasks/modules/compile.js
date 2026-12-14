@@ -63,10 +63,7 @@ function compileAllFiles(options, compilationInfo) {
     var newFiles = files;
     if (options.fast === 'watch') {
         if (cacheClearedOnce[options.targetName] === undefined) {
-            cacheClearedOnce[options.targetName] = true;
-            if (!cache.hasLastSuccessfullCompile(options.targetName, options.tsCacheDir)) {
-                clearCache(options.targetName, options.tsCacheDir);
-            }
+            clearCache(options.targetName, options.tsCacheDir);
         }
     }
     if (options.fast !== 'never') {
